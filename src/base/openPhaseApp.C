@@ -3,6 +3,7 @@
 #include "AppFactory.h"
 #include "ModulesApp.h"
 #include "MooseSyntax.h"
+#include "openPhaseSyntax.h"
 
 InputParameters
 openPhaseApp::validParams()
@@ -28,6 +29,7 @@ openPhaseApp::registerAll(Factory & f, ActionFactory & af, Syntax & syntax)
   Registry::registerActionsTo(af, {"openPhaseApp"});
 
   /* register custom execute flags, action syntax, etc. here */
+  OPENPHASE::associateSyntax(syntax, af);
 }
 
 void

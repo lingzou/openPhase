@@ -1,0 +1,22 @@
+[Tests]
+  [advection-sine]
+    type = 'Exodiff'
+    input = 'advection-sine.i'
+    exodiff = 'advection-sine_out.e'
+  []
+  [advection-square]
+    type = 'Exodiff'
+    input = 'advection-square.i'
+    exodiff = 'advection-square_out.e'
+  []
+  [advection-square-BDF1]
+    type = 'Exodiff'
+    input = 'advection-square-BDF1.i'
+    exodiff = 'advection-square-BDF1_out.e'
+  []
+  [advection-w-source]
+    type = 'Exodiff'
+    input = 'advection-w-source.i'
+    exodiff = 'advection-w-source_out.e'
+  []
+[]

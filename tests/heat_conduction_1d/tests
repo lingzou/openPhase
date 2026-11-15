@@ -1,0 +1,7 @@
+[Tests]
+  [hc1d]
+    type = 'Exodiff'
+    input = 'hc1d.i'
+    exodiff = 'hc1d_out.e'
+  []
+[]

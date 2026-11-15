@@ -1,0 +1,63 @@
+[Tests]
+  [momentum_mode_1]
+    [water_faucet_6e1p]
+      type = 'Exodiff'
+      input = 'water_faucet_6e1p.i'
+      exodiff = 'water_faucet_6e1p_out.e'
+    []
+    [square_wave_6e1p]
+      type = 'Exodiff'
+      input = 'square_wave_6e1p.i'
+      exodiff = 'square_wave_6e1p_out.e'
+      abs_zero = 1e-6
+    []
+    [sine_wave_6e1p]
+      type = 'Exodiff'
+      input = 'sine_wave_6e1p.i'
+      exodiff = 'sine_wave_6e1p_out.e'
+    []
+    [manometer_6e1p]
+      type = 'Exodiff'
+      input = 'manometer_6e1p.i'
+      exodiff = 'manometer_6e1p_out.e'
+      abs_zero = 1e-6
+    []
+    [sedimentation_6e1p]
+      type = 'Exodiff'
+      input = 'sedimentation_6e1p.i'
+      exodiff = 'sedimentation_6e1p_out.e'
+      abs_zero = 1e-6
+    []
+  []
+
+  [momentum_mode_2]
+    [water_faucet_6e1p_mode2]
+      type = 'Exodiff'
+      input = 'water_faucet_6e1p_mode2.i'
+      exodiff = 'water_faucet_6e1p_mode2_out.e'
+    []
+    [square_wave_6e1p_mode2]
+      type = 'Exodiff'
+      input = 'square_wave_6e1p_mode2.i'
+      exodiff = 'square_wave_6e1p_mode2_out.e'
+      abs_zero = 1e-6
+    []
+    [sine_wave_6e1p_mode2]
+      type = 'Exodiff'
+      input = 'sine_wave_6e1p_mode2.i'
+      exodiff = 'sine_wave_6e1p_mode2_out.e'
+    []
+    [manometer_6e1p_mode2]
+      type = 'Exodiff'
+      input = 'manometer_6e1p_mode2.i'
+      exodiff = 'manometer_6e1p_mode2_out.e'
+      abs_zero = 1e-6
+    []
+    [sedimentation_6e1p_mode2]
+      type = 'Exodiff'
+      input = 'sedimentation_6e1p_mode2.i'
+      exodiff = 'sedimentation_6e1p_mode2_out.e'
+      abs_zero = 1e-6
+    []
+  []
+[]
