@@ -1,11 +1,11 @@
-# By checking the results, one can see the subtle difference between mode 2 (full momentum equation) and mode 1.
-# The difference is not as drastic as observed in the single-phase-gas cases.
-# Both modes predicts reasonalbe physical results, the absent 'bubble' is quickly dragged to be at the same velocity as the liquid phase.
-
+# Mode 2 (full momentum equation) and mode 1 give similar results; the difference is subtle.
+# In both modes the absent gas phase is quickly dragged to v_l: in mode 2 via the algebraic constraint (drag = 0) from
+# the zero-weighted equation; in mode 1 because its finite inertia (1e-6 * rho_g) is tiny versus the drag (rho_mix ~ rho_l).
+# The liquid velocity is barely affected in either mode.
 !include single_phase_liquid_4e1p.i
 
 [System]
   [single_phase_liquid]
-    momentum_eqn_mode_1 = false # such that using mode 2
+    momentum_form = full
   []
 []

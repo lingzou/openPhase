@@ -1,17 +1,48 @@
 #pragma once
 
+#include <functional>
+#include <memory>
+#include <string>
 #include "openPhaseProblem.h"
+#include "SinglePhaseFluidProperties.h"
 
 /**** Data Structure for 4E1P problems ****/
 class EdgeBase4E1P;
 class Cell4E1P;
 
+/**
+ * Model settings shared by all cells and edges of one FourEqnOneP problem:
+ * the fluid properties (EOS) and the momentum equation form (motion or full).
+ * Owned by FourEqnOneP; cells and edges only keep a pointer to it.
+ */
+class Model4E1P
+{
+public:
+  void setFluidProperties(const SinglePhaseFluidProperties * liquid, const SinglePhaseFluidProperties * gas)
+  { _liquid = liquid; _gas = gas; }
+  void setTemperature(double T) { _T = T; }
+  void setMotionForm(bool is_motion) { _is_motion_form = is_motion; }
+
+  /// true: 'motion' form (Ref. [1]), false: 'full' form (Ref. [2]), see FourEqnOneP.C
+  bool isMotionForm() const { return _is_motion_form; }
+  double rho_l(double p) const { return _liquid->rho_from_p_T(p, _T); }
+  double rho_g(double p) const { return _gas->rho_from_p_T(p, _T); }
+
+protected:
+  const SinglePhaseFluidProperties * _liquid = nullptr;
+  const SinglePhaseFluidProperties * _gas = nullptr;
+  double _T = 300;
+  bool _is_motion_form = true;
+};
+
 class Cell4E1P
 {
 public:
-  Cell4E1P(std::string name) : _name(name), WEST_CELL(NULL), EAST_CELL(NULL), WEST_EDGE(NULL), EAST_EDGE(NULL) {}
+  Cell4E1P(std::string name) : _name(name), WEST_CELL(nullptr), EAST_CELL(nullptr), WEST_EDGE(nullptr), EAST_EDGE(nullptr), _model(nullptr) {}
   virtual ~Cell4E1P() {}
   virtual std::string name() { return _name; }
+
+  void setModel(const Model4E1P * model) { _model = model; }
 
   // Data access
   virtual double p()      const { return _p;      }
@@ -76,14 +107,18 @@ protected:
 
   Cell4E1P *WEST_CELL, *EAST_CELL;
   EdgeBase4E1P *WEST_EDGE, *EAST_EDGE;
+
+  const Model4E1P * _model;
 };
 
 class EdgeBase4E1P
 {
 public:
-  EdgeBase4E1P(std::string name) : _name(name), WEST_CELL(NULL), EAST_CELL(NULL), WEST_EDGE(NULL), EAST_EDGE(NULL) {}
+  EdgeBase4E1P(std::string name) : _name(name), WEST_CELL(nullptr), EAST_CELL(nullptr), WEST_EDGE(nullptr), EAST_EDGE(nullptr), _model(nullptr) {}
   virtual ~EdgeBase4E1P() {}
   virtual std::string name() final { return _name; }
+
+  void setModel(const Model4E1P * model) { _model = model; }
 
   // Data access
   virtual double v_l()          const final { return _vl; }
@@ -130,6 +165,14 @@ public:
   virtual void printConnection() final;
 
 protected:
+  /// factors multiplying dv/dt in the momentum equations: 1 ('motion' form) or alpha*rho ('full' form)
+  double liquidVelTranWeight() const;
+  double gasVelTranWeight() const;
+
+  /// assemble the liquid/gas momentum RHS (spatial terms) of the selected momentum form
+  void assembleMomentumRHS(bool compute_int_drag, double dv_l_dx, double dv_g_dx, double dp_dx,
+                           double gravity_l, double gravity_g, double & rhs_l, double & rhs_g);
+
   std::string _name;
 
   unsigned _vlDOF, _vgDOF;
@@ -144,6 +187,8 @@ protected:
 
   Cell4E1P *WEST_CELL, *EAST_CELL;
   EdgeBase4E1P *WEST_EDGE, *EAST_EDGE;
+
+  const Model4E1P * _model;
 };
 
 class vBndryEdge4E1P : public EdgeBase4E1P
@@ -209,14 +254,48 @@ public:
 
 /**** End of Data Structure for 4E1P problems ****/
 
+/// Treatment of one end of the 1-D domain
+struct BndryConfig4E1P
+{
+  enum Type { VELOCITY, PRESSURE };
+  /// how the ghost-cell value used by the 2nd-order reconstruction is obtained:
+  ///   BC_VALUE: the boundary value, ZERO_GRADIENT: the value of the adjacent cell,
+  ///   UPWIND: the adjacent cell value for outflow, the boundary value otherwise
+  enum Ghost { BC_VALUE, ZERO_GRADIENT, UPWIND };
+
+  std::string name;
+  Type type = VELOCITY;
+  double vl = 0, vg = 0;    // used by VELOCITY boundaries
+  double p = 0;             // used by PRESSURE boundaries
+  double alpha = 0;
+  Ghost ghost_p = ZERO_GRADIENT;
+  Ghost ghost_alpha = ZERO_GRADIENT;
+};
+
+/// Initial condition of one cell
+struct CellIC4E1P
+{
+  double alpha, p, g;
+};
+
+/// Everything that depends on the problem type: topology, boundary and initial conditions
+struct ProblemConfig4E1P
+{
+  bool periodic = false;
+  bool int_drag = false;                  // if interfacial drag is computed
+  BndryConfig4E1P west, east;             // not used if periodic
+  double vl_init = 0, vg_init = 0;        // initial edge velocities
+  std::function<CellIC4E1P(double)> cell_ic;    // initial cell values as a function of the cell center position
+};
+
 class FourEqnOneP : public openPhaseProblem
 {
 public:
   FourEqnOneP(const InputParameters & parameters);
-  ~FourEqnOneP();
 
   virtual void buildMesh() override final;
   virtual void addExternalVariables() override final;
+  virtual void addPhysicalModel() override final;
   virtual void setupIC(double * u) override final;
   virtual void updateSolution(const double *u) override final;
 
@@ -247,11 +326,19 @@ public:
   };
 
 protected:
-  double gx_vol(unsigned);
+  /// create cells and edges and connect them according to _cfg
+  void buildTopology();
 
 protected:
   unsigned _problem_type;
+  ProblemConfig4E1P _cfg;
   bool _compute_int_drag;
+
+  /// names of the liquid/gas fluid properties objects given in the [FluidProperties] block
+  const UserObjectName _liquid_fp_name;
+  const UserObjectName _gas_fp_name;
+  /// EOS and momentum formulation, shared with cells and edges
+  Model4E1P _model;
 
   unsigned int _order;
   double _length;
@@ -268,8 +355,8 @@ protected:
   std::vector<double> v_l_bottom, p_bottom, h_left, h_right;
 
   //
-  std::vector<EdgeBase4E1P*> _edges;
-  std::vector<Cell4E1P*> _cells;
+  std::vector<std::unique_ptr<EdgeBase4E1P>> _edges;
+  std::vector<std::unique_ptr<Cell4E1P>> _cells;
 
 public:
   static InputParameters validParams();

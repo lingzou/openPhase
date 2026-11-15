@@ -2,6 +2,6 @@
 
 [System]
   [water_faucet]
-    momentum_eqn_mode_1 = false # such that using mode 2
+    momentum_form = full
   []
 []

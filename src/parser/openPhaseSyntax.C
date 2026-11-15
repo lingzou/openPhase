@@ -19,6 +19,9 @@ associateSyntax(Syntax & syntax, ActionFactory & /*action_factory*/)
   registerTask("add_physical_model", true);
   registerTask("setup_system_ics", true);
 
+  // physical models look up their [FluidProperties] objects when they are added
+  syntax.addDependency("add_physical_model", "add_fluid_properties");
+
   try
   {
     // clang-format off

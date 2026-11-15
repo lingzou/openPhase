@@ -1,14 +1,14 @@
-# By checking the results, one can see the difference between mode 2 (full momentum equation) and mode 1.
-# The velocities of this test seems more physical: the gas phase (present phase) velocity is not being affected, i.e., 'dragged' by the absent liquid phase.
-# The liquid phase velocity is quickly dragged to the gas phase velocity.
+# Mode 2 (full momentum equation) gives more physical results than mode 1.
+# The absent liquid phase has zero weights (alpha_l * rho_l) on all terms except the interfacial drag, so its equation
+# becomes an algebraic constraint (drag = 0, i.e., v_l = v_g): v_l is quickly 'dragged' to v_g, and v_g is not affected.
 #
-# On the contrary, the mode-1 results are less physical. The gas phase velocity is dragged slower with time by the absent liquid phase,
-# and the liquid phase velocity is slowly dragged faster.
-
+# In mode 1 (motion mode), the absent phase equations are divided by (clamped) alpha, so the absent phase has a finite inertia
+# (1e-6 * rho_l, relatively large) and the drag is small (rho_mix ~ rho_g): v_l is slowly dragged up, while v_g is
+# slowed down by the spurious drag from the absent liquid.
 !include single_phase_gas_4e1p.i
 
 [System]
   [single_phase_gas]
-    momentum_eqn_mode_1 = false # such that using mode 2
+    momentum_form = full
   []
 []
