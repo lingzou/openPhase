@@ -1,0 +1,12 @@
+[Tests]
+  [dfm_upflow]
+    type = 'Exodiff'
+    input = 'dfm_upflow.i'
+    exodiff = 'dfm_upflow_out.e'
+  []
+  [dfm_downflow]
+    type = 'Exodiff'
+    input = 'dfm_downflow.i'
+    exodiff = 'dfm_downflow_out.e'
+  []
+[]
