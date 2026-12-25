@@ -352,3 +352,10 @@ binaryoutput
 # large, machine-local artifact; only the checked-in config is tracked.
 .codegraph/
 !codegraph.json
+
+# Local reference papers (not to be committed)
+references/
+
+# Theory notes figures (rendered on GitHub)
+!doc/notes/figures/*.png
+!doc/notes/figures/*.svg
