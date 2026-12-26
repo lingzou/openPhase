@@ -60,16 +60,14 @@ The momentum equation can be written in two forms, selected with `momentum_form`
 **"motion" form** (default), as in [[1](#ref1)]:
 
 $$
-\frac{\partial u_k}{\partial t} + u_k \frac{\partial u_k}{\partial x} + \frac{1}{\rho_k}\frac{\partial p}{\partial x}
-- g_x \mp \frac{F_{int}}{\alpha_k \rho_k} = 0 ,
+\frac{\partial u_k}{\partial t} + u_k \frac{\partial u_k}{\partial x} + \frac{1}{\rho_k}\frac{\partial p}{\partial x} - g_x \mp \frac{F_{int}}{\alpha_k \rho_k} = 0 ,
 \tag{2.3}
 $$
 
 **"full" form**, as in [[2](#ref2)]:
 
 $$
-\alpha_k \rho_k \frac{\partial u_k}{\partial t} + \alpha_k \rho_k u_k \frac{\partial u_k}{\partial x}
-+ \alpha_k \frac{\partial p}{\partial x} - \alpha_k \rho_k g_x \mp F_{int} = 0 .
+\alpha_k \rho_k \frac{\partial u_k}{\partial t} + \alpha_k \rho_k u_k \frac{\partial u_k}{\partial x} + \alpha_k \frac{\partial p}{\partial x} - \alpha_k \rho_k g_x \mp F_{int} = 0 .
 \tag{2.4}
 $$
 
@@ -157,8 +155,7 @@ Mass and momentum are the same as in 4E1P, Eqs. (2.2)–(2.5), except that the d
 temperatures, $\rho_k = \rho_k(p, T_k)$. The phasic internal energy equations are [[2](#ref2), Eqs. (5)–(6)]
 
 $$
-\frac{\partial (\alpha_k \rho_k e_k)}{\partial t} + \frac{\partial (\alpha_k \rho_k u_k e_k)}{\partial x}
-+ p\frac{\partial \alpha_k}{\partial t} + p\frac{\partial (\alpha_k u_k)}{\partial x} - Q_{ik} = 0 ,
+\frac{\partial (\alpha_k \rho_k e_k)}{\partial t} + \frac{\partial (\alpha_k \rho_k u_k e_k)}{\partial x} + p\frac{\partial \alpha_k}{\partial t} + p\frac{\partial (\alpha_k u_k)}{\partial x} - Q_{ik} = 0 ,
 \tag{2.6}
 $$
 
@@ -221,23 +218,17 @@ $$
 $$
 
 $$
-\frac{\partial (\alpha \rho_g)}{\partial t} + \frac{\partial (\alpha \rho_g v_m)}{\partial x}
-+ \frac{\partial}{\partial x}\left(\frac{\alpha \rho_g \rho_l}{\rho_m}\overline{V}_{gj}\right) = 0 ,
+\frac{\partial (\alpha \rho_g)}{\partial t} + \frac{\partial (\alpha \rho_g v_m)}{\partial x} + \frac{\partial}{\partial x}\left(\frac{\alpha \rho_g \rho_l}{\rho_m}\overline{V}_{gj}\right) = 0 ,
 \tag{2.9}
 $$
 
 $$
-\frac{\partial v_m}{\partial t} + v_m \frac{\partial v_m}{\partial x}
-+ \frac{1}{\rho_m}\left[\frac{\partial p}{\partial x} + \left(\frac{dp}{dx}\right)_{f} - \rho_m g_x
-+ \frac{\partial}{\partial x}\left(\frac{\alpha \rho_g \rho_l}{(1-\alpha)\rho_m}\overline{V}_{gj}^{\,2}\right)\right] = 0 ,
+\frac{\partial v_m}{\partial t} + v_m \frac{\partial v_m}{\partial x} + \frac{1}{\rho_m}\left[\frac{\partial p}{\partial x} + \left(\frac{dp}{dx}\right)_{f} - \rho_m g_x + \frac{\partial}{\partial x}\left(\frac{\alpha \rho_g \rho_l}{(1-\alpha)\rho_m}\overline{V}_{gj}^{\,2}\right)\right] = 0 ,
 \tag{2.10}
 $$
 
 $$
-\frac{\partial (\rho_m e_m)}{\partial t} + \frac{\partial (\rho_m v_m h_m)}{\partial x}
-+ \frac{\partial}{\partial x}\left(\frac{\alpha \rho_g \rho_l}{\rho_m}\Delta h_{gl}\,\overline{V}_{gj}\right)
-- \left[v_m + \frac{\alpha(\rho_l - \rho_g)}{\rho_m}\overline{V}_{gj}\right]\frac{\partial p}{\partial x}
-- q''_w a_w = 0 ,
+\frac{\partial (\rho_m e_m)}{\partial t} + \frac{\partial (\rho_m v_m h_m)}{\partial x} + \frac{\partial}{\partial x}\left(\frac{\alpha \rho_g \rho_l}{\rho_m}\Delta h_{gl}\,\overline{V}_{gj}\right) - \left[v_m + \frac{\alpha(\rho_l - \rho_g)}{\rho_m}\overline{V}_{gj}\right]\frac{\partial p}{\partial x} - q''_w a_w = 0 ,
 \tag{2.11}
 $$
 

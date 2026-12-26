@@ -35,8 +35,7 @@ $$
 and the momentum equation in the non-conservative ("motion") form [[1](#ref1)],
 
 $$
-\frac{\partial u_k}{\partial t} + u_k \frac{\partial u_k}{\partial x} + \frac{1}{\rho_k}\frac{\partial p}{\partial x}
-- g_x + \frac{F_{k}}{\alpha_k \rho_k} = 0 ,
+\frac{\partial u_k}{\partial t} + u_k \frac{\partial u_k}{\partial x} + \frac{1}{\rho_k}\frac{\partial p}{\partial x} - g_x + \frac{F_{k}}{\alpha_k \rho_k} = 0 ,
 \tag{1.2}
 $$
 
@@ -47,8 +46,7 @@ openPhase also supports the "full" form of the momentum equation [[2](#ref2)], i
 $\alpha_k \rho_k$.
 
 $$
-\alpha_k \rho_k \frac{\partial u_k}{\partial t} + \alpha_k \rho_k u_k \frac{\partial u_k}{\partial x} + \alpha_k \frac{\partial p}{\partial x}
-- \alpha_k \rho_k g_x + F_{k} = 0 ,
+\alpha_k \rho_k \frac{\partial u_k}{\partial t} + \alpha_k \rho_k u_k \frac{\partial u_k}{\partial x} + \alpha_k \frac{\partial p}{\partial x} - \alpha_k \rho_k g_x + F_{k} = 0 ,
 \tag{1.3}
 $$
 
